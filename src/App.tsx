@@ -15,6 +15,8 @@ import AdminDashboard from "./components/AdminDashboard";
 import img from "./asstes/icons/logo.svg";
 import useFetch from "./lib/hooks/use-fetch";
 import MainDashboard from "./components/MainDashboard";
+import ExercisePackPage from "./components/ExercisePackPage";
+import AiCoachPage from "./components/AiCoachPage";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState("dashboard");
@@ -61,8 +63,12 @@ export default function App() {
         return <UserProfile onBack={() => setCurrentPage("dashboard")} />;
       case "admin":
         return <AdminDashboard onBack={() => setCurrentPage("dashboard")} />;
-        case "main-dashboard":
-          return <MainDashboard />
+      case "exercise-hub":
+        return <ExercisePackPage onNavigate={setCurrentPage} />;
+      case "ai-coach":
+        return <AiCoachPage onNavigate={setCurrentPage} />;
+      case "main-dashboard":
+        return <MainDashboard />
       default:
         return <Dashboard onNavigate={setCurrentPage} onSelectPlan={(plan, type) => {
           setSelectedPlan(plan);
@@ -93,13 +99,19 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#f8fafc]">
       <Unauthenticated>
-        <div className="min-h-screen flex items-center justify-center bg-[url('https://t3.ftcdn.net/jpg/11/66/38/42/360_F_1166384255_dxV14tEnwY9JEPSiBHAtLfc7XokkxRiL.jpg')] bg-cover bg-no-repeat">
-          <div className="w-full max-w-md mx-auto p-8 bg-black/40 rounded-xl">
+        <div className="min-h-screen flex items-center justify-center bg-[url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=1920')] bg-cover bg-center bg-no-repeat relative">
+          {/* Subtle overlay to enhance contrast */}
+          <div className="absolute inset-0 bg-slate-950/50 backdrop-blur-[2px]"></div>
+          
+          <div className="w-full max-w-md mx-auto p-8 bg-white/95 backdrop-blur-md rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-white/20 relative z-10 animate-fade-in-up">
             <div className="text-center items-center flex flex-col justify-center mb-8">
-              <img src={img} className="size-20 p-4 rounded-xl bg-white mb-2" />
-              <p className="text-xl text-white font-medium">Your personal fitness and nutrition companion</p>
+              <div className="size-16 p-3.5 rounded-2xl bg-primary/10 mb-3 border border-primary/20 flex items-center justify-center shadow-inner">
+                <img src={img} className="size-full object-contain" />
+              </div>
+              <h1 className="text-2xl font-black text-slate-900 tracking-tight mb-1">PulseGym</h1>
+              <p className="text-sm text-slate-500 font-medium leading-relaxed">Your professional personal fitness and nutrition companion</p>
             </div>
             <SignInForm />
           </div>
@@ -107,77 +119,104 @@ export default function App() {
       </Unauthenticated>
 
       <Authenticated>
-        {isBackendAlive && <header className="bg-white shadow-sm border-b">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between items-center h-16">
-              <div className="flex items-center space-x-8">
-                <img src={img} className="size-20" />
-                <nav className="hidden md:flex space-x-6">
-                  <button
-                    onClick={() => setCurrentPage("dashboard")}
-                    className={`px-3 py-2 rounded-md text-sm font-medium ${
-                      currentPage === "dashboard"
-                        ? "bg-blue-100 text-primary"
-                        : "text-gray-600 hover:text-gray-900"
-                    }`}
-                  >
-                    Dashboard
-                  </button>
-                  <button
-                    onClick={() => setCurrentPage("fitness-library")}
-                    className={`px-3 py-2 rounded-md text-sm font-medium ${
-                      currentPage === "fitness-library"
-                        ? "bg-blue-100 text-primary"
-                        : "text-gray-600 hover:text-gray-900"
-                    }`}
-                  >
-                    Fitness Plans
-                  </button>
-                  <button
-                    onClick={() => setCurrentPage("food-library")}
-                    className={`px-3 py-2 rounded-md text-sm font-medium ${
-                      currentPage === "food-library"
-                        ? "bg-blue-100 text-primary"
-                        : "text-gray-600 hover:text-gray-900"
-                    }`}
-                  >
-                    Nutrition Plans
-                  </button>
-                  <button
-                    onClick={() => setCurrentPage("profile")}
-                    className={`px-3 py-2 rounded-md text-sm font-medium ${
-                      currentPage === "profile"
-                        ? "bg-blue-100 text-primary"
-                        : "text-gray-600 hover:text-gray-900"
-                    }`}
-                  >
-                    Profile
-                  </button>
-                  {isAdmin && (
+        {isBackendAlive && (
+          <header className="sticky top-0 z-50 glass-panel shadow-sm border-b border-slate-200/40">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex justify-between items-center h-16">
+                <div className="flex items-center space-x-8">
+                  <div className="flex items-center gap-2 cursor-pointer group" onClick={() => setCurrentPage("dashboard")}>
+                    <img src={img} className="size-10 group-hover:scale-105 transition-transform duration-300" />
+                    <span className="font-extrabold text-lg text-slate-900 tracking-tight group-hover:text-primary transition-colors">PulseGym</span>
+                  </div>
+                  <nav className="hidden md:flex space-x-3">
                     <button
-                      onClick={() => setCurrentPage("admin")}
-                      className={`px-3 py-2 rounded-md text-sm font-medium ${
-                        currentPage === "admin"
-                          ? "bg-red-100 text-red-700"
-                          : "text-gray-600 hover:text-gray-900"
+                      onClick={() => setCurrentPage("dashboard")}
+                      className={`px-4 py-2 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 ${
+                        currentPage === "dashboard"
+                          ? "bg-primary text-white shadow-[0_4px_12px_rgba(0,128,128,0.2)]"
+                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                       }`}
                     >
-                      Admin
+                      Dashboard
                     </button>
-                  )}
-                </nav>
-              </div>
-              <div className="flex items-center space-x-4">
-                <span className="text-sm text-gray-600">
-                  Welcome, {loggedInUser?.email?.split('@')[0] || "User"}
-                </span>
-                <SignOutButton />
+                    <button
+                      onClick={() => setCurrentPage("fitness-library")}
+                      className={`px-4 py-2 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 ${
+                        currentPage === "fitness-library"
+                          ? "bg-primary text-white shadow-[0_4px_12px_rgba(0,128,128,0.2)]"
+                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                      }`}
+                    >
+                      Fitness Plans
+                    </button>
+                    <button
+                      onClick={() => setCurrentPage("exercise-hub")}
+                      className={`px-4 py-2 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 ${
+                        currentPage === "exercise-hub"
+                          ? "bg-primary text-white shadow-[0_4px_12px_rgba(0,128,128,0.2)]"
+                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                      }`}
+                    >
+                      Exercise Hub
+                    </button>
+                    <button
+                      onClick={() => setCurrentPage("ai-coach")}
+                      className={`px-4 py-2 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 ${
+                        currentPage === "ai-coach"
+                          ? "bg-primary text-white shadow-[0_4px_12px_rgba(0,128,128,0.2)]"
+                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                      }`}
+                    >
+                      AI Coach
+                    </button>
+                    <button
+                      onClick={() => setCurrentPage("food-library")}
+                      className={`px-4 py-2 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 ${
+                        currentPage === "food-library"
+                          ? "bg-primary text-white shadow-[0_4px_12px_rgba(0,128,128,0.2)]"
+                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                      }`}
+                    >
+                      Nutrition Plans
+                    </button>
+                    <button
+                      onClick={() => setCurrentPage("profile")}
+                      className={`px-4 py-2 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 ${
+                        currentPage === "profile"
+                          ? "bg-primary text-white shadow-[0_4px_12px_rgba(0,128,128,0.2)]"
+                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                      }`}
+                    >
+                      Profile
+                    </button>
+                    {isAdmin && (
+                      <button
+                        onClick={() => setCurrentPage("admin")}
+                        className={`px-4 py-2 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 ${
+                          currentPage === "admin"
+                            ? "bg-red-500 text-white shadow-[0_4px_12px_rgba(239,68,68,0.2)]"
+                            : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                        }`}
+                      >
+                        Admin
+                      </button>
+                    )}
+                  </nav>
+                </div>
+                <div className="flex items-center space-x-4">
+                  <div className="flex items-center space-x-3 bg-slate-50/80 border border-slate-100 rounded-2xl p-1.5 pl-3">
+                    <span className="text-sm font-bold text-slate-700">
+                      Welcome, <span className="text-primary">{loggedInUser?.email?.split('@')[0] || "User"}</span>
+                    </span>
+                    <SignOutButton />
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </header>}
+          </header>
+        )}
 
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in-up">
           {renderPage()}
         </main>
       </Authenticated>

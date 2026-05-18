@@ -3,16 +3,21 @@
 @tailwind utilities;
 
 :root {
-  --color-light: #ffffff;
-  --color-dark: #171717;
+  --color-light: #f8fafc;
+  --color-dark: #0f172a;
+  --primary-glow: rgba(0, 128, 128, 0.15);
+  --purple-glow: rgba(147, 51, 234, 0.15);
+  --green-glow: rgba(34, 197, 94, 0.15);
+  --orange-glow: rgba(249, 115, 22, 0.15);
 }
 
 .accent-text {
-  @apply text-slate-600;
+  @apply text-slate-500 font-medium;
 }
 
 body {
   font-family:
+    "Plus Jakarta Sans",
     "Inter Variable",
     ui-sans-serif,
     system-ui,
@@ -20,24 +25,113 @@ body {
     BlinkMacSystemFont,
     "Segoe UI",
     Roboto,
-    "Helvetica Neue",
-    Arial,
-    "Noto Sans",
-    sans-serif,
-    "Apple Color Emoji",
-    "Segoe UI Emoji",
-    "Segoe UI Symbol",
-    "Noto Color Emoji";
+    sans-serif;
   color: var(--color-dark);
   background: var(--color-light);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Animations Keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+}
+
+/* Class utilities for transitions & premium styling */
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.gradient-banner {
+  background: linear-gradient(-45deg, #008080, #7c3aed, #2563eb, #0d9488);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+/* Glassmorphism details */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Premium micro-interactions for Quick Action Buttons */
+.premium-card {
+  @apply bg-white border border-slate-100/80 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-300 ease-out;
+}
+
+.glow-btn-primary:hover {
+  box-shadow: 0 10px 25px -5px var(--primary-glow), 0 8px 10px -6px var(--primary-glow);
+  transform: translateY(-4px);
+}
+
+.glow-btn-green:hover {
+  box-shadow: 0 10px 25px -5px var(--green-glow), 0 8px 10px -6px var(--green-glow);
+  transform: translateY(-4px);
+}
+
+.glow-btn-purple:hover {
+  box-shadow: 0 10px 25px -5px var(--purple-glow), 0 8px 10px -6px var(--purple-glow);
+  transform: translateY(-4px);
+}
+
+.glow-btn-orange:hover {
+  box-shadow: 0 10px 25px -5px var(--orange-glow), 0 8px 10px -6px var(--orange-glow);
+  transform: translateY(-4px);
 }
 
 /* only use this to update the style of the auth input fields. use a different class for all other input fields */
 .auth-input-field {
-  @apply w-full px-4 py-3 rounded-container bg-white border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow shadow-sm hover:shadow;
+  @apply w-full px-4 py-3 rounded-container bg-white/95 border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all shadow-sm hover:shadow duration-200;
 }
 
 /* only use this to update the style of the auth buttons. use the button class for all other buttons */
 .auth-button {
-  @apply w-full px-4 py-3 rounded bg-primary text-white font-semibold hover:bg-primary-hover transition-colors shadow-sm hover:shadow disabled:opacity-50 disabled:cursor-not-allowed;
+  @apply w-full px-4 py-3 rounded-container bg-primary text-white font-semibold hover:bg-primary-hover transition-all shadow-[0_4px_12px_rgba(0,128,128,0.2)] hover:shadow-[0_6px_20px_rgba(0,128,128,0.35)] duration-200 disabled:opacity-50 disabled:cursor-not-allowed transform hover:-translate-y-[1px];
 }
